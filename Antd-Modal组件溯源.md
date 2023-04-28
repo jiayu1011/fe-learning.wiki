@@ -144,7 +144,7 @@ AntD中的[Modal](https://github.com/ant-design/ant-design/blob/master/component
 
 ### 猜想2 - `createPortal`是异步执行的
 
-React中的setState本身就是异步批量更新，createPortal也是异步的话，相当于异步中的异步。
+React中的`setState`本身就是异步批量更新，`createPortal`也是异步的话，相当于异步中的异步。
 
 结果证明猜想2正确。
 
@@ -338,7 +338,7 @@ export default Portal;
 
 ```
 
-Portal组件对createPortal进行了封装，经过分析，我判断基于createPortal扩展了以下功能：
+Portal组件对`createPortal`进行了封装，经过分析，我判断基于`createPortal`扩展了以下功能：
 
 1. 何时渲染 - `mergedRender`+`useDom`
 2. 子元素`ref`合并传递 - `mergedRef`
@@ -405,13 +405,13 @@ Portal.tsx
 **在pr后**，每一次渲染的细节如下：
 
 1. 第一次渲染时弹窗不展示，`visible`为`false`，所以传入Portal中`shouldRender`被初始化为`false`，
-2. 点击按钮触发`setVisible(true)`，父组件状态变化引发第二次渲染，此时通过`props`传入的`open`为`true`，但`shouldRender`仍为`false`，通过或计算得到mergedRender为true。这一次渲染时`useDom`第一个参数会被传入`true`，所以真实DOM在第二次渲染时就被改变了。此时父组件中`useEffect`中注册的`ref`相关的语句被执行，所以获取到的是真实的DOM元素
+2. 点击按钮触发`setVisible(true)`，父组件状态变化引发第二次渲染，此时通过`props`传入的`open`为`true`，但`shouldRender`仍为`false`，通过或计算得到`mergedRender`为true。这一次渲染时`useDom`第一个参数会被传入`true`，所以真实DOM在第二次渲染时就被改变了。此时父组件中`useEffect`中注册的`ref`相关的语句被执行，所以获取到的是真实的DOM元素
 3. `shouldRender`变为`true`
 
 
 ## 总结
 
-Portal组件通过提前同步插入DOM来解决首次渲染后获取不到子元素ref的问题。底层基建通过无数细节保证了AntD中Modal组件的健壮性，值得学习。
+Portal组件通过提前同步插入DOM来解决首次渲染后获取不到子元素`ref`属性的问题。底层基建通过无数细节保证了AntD中Modal组件的健壮性，值得学习。
 
 
 
